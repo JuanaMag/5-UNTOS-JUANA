@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta  charset="utf-8"/>
+    <title> Hola  mapa</title>
+    <meta name="viewport" content="width=device-width. initial-scale=1.0"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map {
+            width: 800px;
+            height: 500px;
+        }
+    </style>    
+</head>
+<body>
+
+    <h1> Hola mapa</h1>
+    
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([19.4326, -99.1332], 11);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+    
+        L.marker([19.4326, -99.1332]).addTo(map)
+            .bindPopup('Centro de la CDMX')
+            .openPopup();
+
+        L.marker([19.3467, -99.1617]).addTo(map)
+            .bindPopup('Coyoacán');
+            
+
+        L.marker([19.345495675242514, -99.31255677060591]).addTo(map)
+            .bindPopup('Deportivo la papa');
+            
+
+        L.marker([19.347611736049217, -99.30028594765115]).addTo(map)
+            .bindPopup('Primaria Vini Cubi');
+               
+
+        L.marker([19.36446588148203, -99.2844914089976]).addTo(map)
+            .bindPopup('Colegio de  bachilleres');
+            
+
+
+    </script>
+ 
+ 
+
+
+
+
+
+
+
+</body>
+</html>
