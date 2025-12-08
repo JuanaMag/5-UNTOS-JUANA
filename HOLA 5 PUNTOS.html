@@ -45,6 +45,32 @@
         L.marker([19.36446588148203, -99.2844914089976]).addTo(map)
             .bindPopup('Colegio de  bachilleres');
             
+    var alcaldiasLayer = L.geoJSON(null, {
+        style: {
+            color: 'blue',
+            weight: 2,
+            fillOpacity: 0.1
+        },
+        onEachFeature: function (feature, layer) {
+            if(feature.properties && feature.properties.NOMGEO) {
+                layer.bindPopup('Alcaldia: ' + feature.properties.NOMGEO);
+            }
+        }
+    });
+    fetch('alcaldia.geojson')
+        .then(response => response.json())
+        .then(data => {
+            alcaldiasLayer.addData(data);
+        });
+
+    var overlayMaps = {
+        "Alcaldias CDMX": alcaldiasLayer
+    };
+    L.control.layers(null, overlayMaps).addTo(map);
+
+
+
+
 
 
     </script>
